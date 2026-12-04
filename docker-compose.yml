@@ -1,0 +1,40 @@
+version: '3.8'
+
+services:
+  # PostgreSQL with PostGIS for geofencing
+  db:
+    image: postgis/postgis:16-3.4
+    container_name: geo-biometric-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: attendance
+      POSTGRES_USER: app
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-changeme}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"  # Exposed for local native API connection
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U app -d attendance"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  # Redis for caching, rate limiting, session state
+  redis:
+    image: redis:7-alpine
+    container_name: geo-biometric-redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    volumes:
+      - redisdata:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+volumes:
+  pgdata:
+  redisdata:

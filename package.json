@@ -1,0 +1,22 @@
+{
+  "name": "geo-biometric",
+  "version": "0.0.0",
+  "private": true,
+  "workspaces": [
+    "apps/admin"
+  ],
+  "scripts": {
+    "dev:admin": "npm run dev --workspace=apps/admin",
+    "build:admin": "npm run build --workspace=apps/admin",
+    "lint:admin": "npm run lint --workspace=apps/admin",
+    "format": "prettier --write \"**/*.{json,md,ts,tsx,yaml,yml}\"",
+    "prepare": "husky install"
+  },
+  "devDependencies": {
+    "prettier": "^3.2.5",
+    "husky": "^9.0.11"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
