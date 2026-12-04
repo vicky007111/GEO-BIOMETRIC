@@ -73,6 +73,8 @@ class Settings(BaseSettings):
     # =========================================================================
     AWS_REGION: str = Field(default="ap-south-1")
     AWS_DEFAULT_REGION: str = Field(default="ap-south-1")
+    AWS_ACCESS_KEY_ID: str = Field(default="")
+    AWS_SECRET_ACCESS_KEY: str = Field(default="")
 
     S3_ENROLLMENT_BUCKET: str = Field(default="geo-biometric-enrollments")
     S3_LIVENESS_BUCKET: str = Field(default="geo-biometric-liveness")

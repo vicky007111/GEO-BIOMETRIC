@@ -15,8 +15,8 @@ from api.v1.router import api_router
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     """Application lifespan handler."""
-    # Startup
-    await init_db()
+    # Startup - skip DB init for Phase 1 (models added in Phase 2)
+    # await init_db()
     yield
     # Shutdown (cleanup if needed)
 

@@ -30,6 +30,8 @@ class AWSRekognitionProvider(FaceVerificationProvider):
         self._rekognition_client = None
         self._s3_client = None
         self._region = settings.AWS_REGION
+        self._access_key = settings.AWS_ACCESS_KEY_ID
+        self._secret_key = settings.AWS_SECRET_ACCESS_KEY
 
     @property
     def rekognition(self):
@@ -38,6 +40,8 @@ class AWSRekognitionProvider(FaceVerificationProvider):
             self._rekognition_client = boto3.client(
                 "rekognition",
                 region_name=self._region,
+                aws_access_key_id=self._access_key or None,
+                aws_secret_access_key=self._secret_key or None,
             )
         return self._rekognition_client
 
@@ -48,6 +52,8 @@ class AWSRekognitionProvider(FaceVerificationProvider):
             self._s3_client = boto3.client(
                 "s3",
                 region_name=self._region,
+                aws_access_key_id=self._access_key or None,
+                aws_secret_access_key=self._secret_key or None,
             )
         return self._s3_client
 

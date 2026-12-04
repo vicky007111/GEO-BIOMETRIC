@@ -4,13 +4,13 @@ uvicorn[standard]==0.30.5
 
 # Database
 sqlalchemy[asyncio]==2.0.41
-asyncpg==0.29.0.post1
+asyncpg
 alembic==1.16.1
 geoalchemy2==0.14.5
 
 # Settings & Config
-pydantic==2.10.6
-pydantic-settings==2.6.4
+pydantic>=2.12
+pydantic-settings
 python-dotenv==1.0.1
 
 # Auth & Security
@@ -26,10 +26,10 @@ botocore==1.37.0
 redis==5.0.8
 
 # HTTP Client
-httpx==0.28.2
+httpx
 
 # Validation
-email-validator==2.2.1
+email-validator
 
 # Logging
 structlog==25.1.0
